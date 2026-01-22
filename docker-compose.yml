@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  meddata-pipeline:
+    build: .
+    container_name: meddata-pipeline
+    environment:
+      - FTP_HOST=${FTP_HOST:-localhost}
+      - FTP_USER=${FTP_USER:-anonymous}
+      - FTP_PASS=${FTP_PASS:-}
+      - FTP_PORT=${FTP_PORT:-21}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    stdin_open: true
+    tty: true
+
+  # Optional: Local FTP server for testing
+  ftp-server:
+    image: fauria/vsftpd
+    container_name: ftp-server
+    environment:
+      - FTP_USER=testuser
+      - FTP_PASS=testpass
+      - PASV_ADDRESS=127.0.0.1
+      - PASV_MIN_PORT=21100
+      - PASV_MAX_PORT=21110
+    volumes:
+      - ./data/ftp_data:/home/vsftpd/testuser
+    ports:
+      - "21:21"
+      - "21100-21110:21100-21110"
+    profiles:
+      - ftp
