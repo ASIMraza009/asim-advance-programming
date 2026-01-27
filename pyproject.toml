@@ -1,5 +1,5 @@
 [project]
-name = "asim-advance-programming"
+name = "assignment"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -13,5 +13,6 @@ dependencies = [
     "pytest>=7.4.0",
     "pytest-cov>=4.1.0",
     "pytest-mock>=3.11.1",
+    "python-dotenv>=1.2.1",
     "requests>=2.31.0",
 ]
